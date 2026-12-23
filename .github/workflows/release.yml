@@ -14,11 +14,11 @@ jobs:
       matrix:
         include:
           - platform: darwin-arm64
-            runner: macos-14
+            runner: macos-15
             goos: darwin
             goarch: arm64
           - platform: darwin-amd64
-            runner: macos-14
+            runner: macos-15
             goos: darwin
             goarch: amd64
           - platform: linux-amd64
@@ -153,7 +153,7 @@ jobs:
   # extracted exactly as the curl|sh / brew transport does (curl + tar — neither
   # sets com.apple.quarantine) and verify.sh asserts the binary is quarantine-free
   # AND actually executes. Each arch runs on its NATIVE runner so the execution
-  # check is real: macos-14 = arm64 (AMFI-strict), macos-13 = x86_64.
+  # check is real: macos-15 = arm64 (AMFI-strict), macos-13 = x86_64.
   gatekeeper-verify:
     name: verify Gatekeeper-clean (${{ matrix.platform }})
     needs: build
@@ -163,7 +163,7 @@ jobs:
       matrix:
         include:
           - platform: darwin-arm64
-            runner: macos-14
+            runner: macos-15
           - platform: darwin-amd64
             runner: macos-15
     steps:

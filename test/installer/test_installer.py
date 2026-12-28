@@ -173,7 +173,7 @@ esac
         private = self.base / "fixture.key"
         for args in [
             ["-G", "-W", "-p", str(public), "-s", str(private)],
-            ["-S", "-s", str(private), "-m", str(manifest), "-q"],
+            ["-S", "-s", str(private), "-m", str(manifest), "-x", str(manifest) + ".minisig", "-q"],
         ]:
             result = subprocess.run([minisign] + args, text=True, capture_output=True, env=self.env)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)

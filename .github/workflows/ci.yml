@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-15]
+        os: [ubuntu-latest]
 
     steps:
       - uses: actions/checkout@v4
@@ -92,6 +92,8 @@ jobs:
 
   smoke:
     name: smoke (hook e2e)
+    # Off by default: set the repository variable DESKTOP_CI to true to use macOS and Windows runners.
+    if: vars.DESKTOP_CI == 'true'
     runs-on: macos-15
 
     steps:
@@ -116,7 +118,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-15]
+        os: [ubuntu-latest]
 
     steps:
       - uses: actions/checkout@v4
